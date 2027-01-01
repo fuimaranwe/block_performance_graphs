@@ -1,5 +1,13 @@
 # Change log
 
+## 0.4.0 - 2027-01-01
+
+- Fixed Chart.js `'area'` chart type mapping so area charts render reliably on Moodle 5.2's bundled Chart.js 4.5.1.
+- Upgraded Chart.js visuals with vertical gradients, rounded bar caps, smooth monotone splines, hollow markers, dashed hover crosshairs, themed tooltips, and a PNG export button.
+- Added dashed passing-threshold reference lines with margin badges, bar/pie data labels, and separated rounded-cap concentric radial progress rings.
+- Distinguished percentage and count metrics (`value_suffix`) so count charts auto-scale cleanly instead of using a 0–100 axis.
+- Added live Moodle Boost preview screenshots to the documentation.
+
 ## 0.3.3 - 2026-08-18
 
 - Fixed course and student dropdown change handlers after the chart loading wrapper was introduced.

@@ -56,4 +56,20 @@ final class data_provider_test extends \advanced_testcase {
         $this->assertSame([75.0, 82.5], $result['series']);
         $this->assertSame(['Quiz', 'Assignment'], $result['labels']);
     }
+
+    /** Value suffixes must distinguish percentage metrics from count metrics. */
+    public function test_value_suffix_distinguishes_percentages_and_counts(): void {
+        $method = new \ReflectionMethod(data_provider::class, 'format_chart_data');
+        $method->setAccessible(true);
+
+        $percentbar = $method->invoke(null, ['Quiz'], [85], 'bar', 'Score', true);
+        $countbar = $method->invoke(null, ['Completed', 'Remaining'], [6, 4], 'bar', 'Activities', false);
+        $countpie = $method->invoke(null, ['Completed', 'Remaining'], [6, 4], 'pie', 'Activities', false);
+        $countradial = $method->invoke(null, ['Completed', 'Remaining'], [6, 4], 'radial', 'Activities', false);
+
+        $this->assertSame('%', $percentbar['value_suffix']);
+        $this->assertSame('', $countbar['value_suffix']);
+        $this->assertSame('', $countpie['value_suffix']);
+        $this->assertSame('%', $countradial['value_suffix']);
+    }
 }

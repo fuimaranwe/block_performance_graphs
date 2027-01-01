@@ -188,6 +188,7 @@ class data_provider {
                 'value' => $threshold,
                 'fail_color' => '#dc3545',
                 'pass_color' => '#198754',
+                'label' => get_string('thresholdlabel', 'block_performance_graphs', $threshold),
             ];
         }
 
@@ -239,6 +240,8 @@ class data_provider {
         $chartdata['value_label'] = get_string('value', 'block_performance_graphs');
         $chartdata['chart_aria_label'] = get_string('chartarialabel', 'block_performance_graphs',
             get_string('type_' . $type, 'block_performance_graphs'));
+        $chartdata['download_label'] = get_string('downloadpng', 'block_performance_graphs');
+        $chartdata['average_label'] = get_string('average', 'block_performance_graphs');
         return $chartdata;
     }
 
@@ -525,9 +528,10 @@ class data_provider {
         if (!$labels || !$data) {
             return self::get_empty_chart($type);
         }
+        $valuesuffix = ($valuesarepercent || $type === 'radial') ? '%' : '';
         if ($type === 'pie') {
             return ['series' => array_values($data), 'labels' => $labels, 'series_name' => $seriesname,
-                'chart' => ['type' => 'pie']];
+                'value_suffix' => $valuesuffix, 'chart' => ['type' => 'pie']];
         }
         if ($type === 'radial') {
             if ($valuesarepercent) {
@@ -545,11 +549,12 @@ class data_provider {
                 }
             }
             return ['series' => $percentages, 'labels' => $labels, 'series_name' => $seriesname,
-                'chart' => ['type' => 'radialBar']];
+                'value_suffix' => $valuesuffix, 'chart' => ['type' => 'radialBar']];
         }
         return [
             'series' => [['name' => $seriesname, 'data' => array_values($data)]],
             'xaxis' => ['categories' => $labels],
+            'value_suffix' => $valuesuffix,
             'chart' => ['type' => $type],
         ];
     }

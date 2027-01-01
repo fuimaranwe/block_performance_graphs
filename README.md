@@ -4,6 +4,25 @@ An interactive performance analytics and visualization block plugin for Moodle 5
 
 ---
 
+## Screenshots
+
+### Course Page (Boost)
+Bar chart with passing-threshold highlighting (`60%`) and class-average overlay in the main course region alongside radial and pie completion blocks in the block drawer:
+
+![Performance Graphs on a Moodle 5.2 Course Page](docs/screenshots/moodle-course-view.png)
+
+### Dashboard View
+Live course and student filtering across Area, Line, and multi-ring Radial Bar charts:
+
+![Performance Graphs on the Moodle 5.2 Dashboard](docs/screenshots/moodle-dashboard.png)
+
+### Dark Theme Support
+Automatic theme-aware contrast, surface colours, gridlines, and tooltips across dark Moodle themes:
+
+![Dark Mode Chart Gallery](docs/screenshots/chart-gallery-dark.png)
+
+---
+
 ## Features
 
 - **Multiple Chart Types**:
@@ -23,7 +42,7 @@ An interactive performance analytics and visualization block plugin for Moodle 5
 
 - **Dynamic Filtering**: Select courses and students directly within the block without page reloads.
 
-- **Responsive & Accessible**: Interactive Chart.js charts include ARIA labels, reduced-motion support and an expandable data table.
+- **Responsive & Accessible**: Interactive Chart.js charts include ARIA labels, theme-aware light/dark styling, PNG chart download, reduced-motion support and an expandable data table.
 
 ---
 
@@ -33,7 +52,7 @@ An interactive performance analytics and visualization block plugin for Moodle 5
 - **PHP Version**: PHP 8.3 or PHP 8.4, matching Moodle 5.2 requirements.
 - **Browser**: Modern web browser with JavaScript enabled.
 
-Release `0.3.3` supports the Moodle 5.2.x branch and uses its bundled Chart.js 4.5.1 integration. No CDN request or duplicate Chart.js copy is required.
+Release `0.4.0` supports the Moodle 5.2.x branch and uses its bundled Chart.js 4.5.1 integration. No CDN request or duplicate Chart.js copy is required.
 
 ---
 
@@ -91,6 +110,8 @@ block_performance_graphs/
 │   └── privacy/provider.php # Moodle GDPR privacy API compliance provider
 ├── db/
 │   └── access.php           # Block capabilities
+├── docs/
+│   └── screenshots/         # Moodle Boost preview screenshots
 ├── lang/
 │   └── en/                 # English language strings
 ├── pix/                    # Block icon (SVG)
